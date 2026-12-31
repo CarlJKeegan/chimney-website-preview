@@ -1,7 +1,6 @@
 /* ==========================================================================
-   CHESTER CHIMNEYS — MOBILE-FIRST SHARED STYLESHEET
-   Base styles target phones (320px+), scaling up via min-width breakpoints:
-   480px (large phones), 680px (small tablets), 768px (tablets), 960px (desktop).
+   CHESTER CHIMNEYS — COMPLETE MOBILE-FIRST STYLESHEET
+   Base styles target phones (320px+), scaling up via min-width breakpoints.
    ========================================================================== */
 
 :root {
@@ -19,7 +18,6 @@
   --cream-subtle: #8e826d;
 
   --font-display: 'Cinzel', Georgia, serif;
-  --font-editorial: 'Cormorant Garamond', Georgia, serif;
   --font-sans: 'Montserrat', -apple-system, BlinkMacSystemFont, sans-serif;
 
   --radius-sm: 3px;
@@ -86,44 +84,7 @@ div[id] {
   vertical-align: middle;
 }
 
-/* ================= TOUCH-FRIENDLY BUTTONS ================= */
-.btn {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  min-height: 44px;
-  padding: 0.7rem 1.25rem;
-  font-family: var(--font-sans);
-  font-size: 0.76rem;
-  font-weight: 600;
-  letter-spacing: 0.13em;
-  text-transform: uppercase;
-  border-radius: var(--radius-sm);
-  cursor: pointer;
-  transition: all var(--transition);
-  text-align: center;
-  white-space: nowrap;
-}
-
-.btn-sm {
-  padding: 0.6rem 0.65rem;
-  font-size: 0.7rem;
-  letter-spacing: 0.1em;
-}
-
-.btn-gold {
-  background: linear-gradient(135deg, var(--gold-light), var(--gold-primary));
-  color: var(--bg-obsidian);
-  border: 1px solid var(--gold-light);
-}
-
-.btn-outline {
-  background: transparent;
-  color: var(--cream-primary);
-  border: 1px solid var(--gold-primary);
-}
-
-/* ================= HEADER & 2-PAGE NAV (MOBILE STACKED) ================= */
+/* ================= HEADER & 2-PAGE NAV ================= */
 .site-header {
   position: relative;
   z-index: 100;
@@ -205,28 +166,22 @@ div[id] {
   border-bottom-color: var(--gold-primary);
 }
 
-/* Paired tap-to-call + Book buttons on mobile */
 .header-cta {
   display: flex;
   align-items: center;
-  gap: 0.55rem;
   width: 100%;
 }
 
-.header-cta .phone-link,
-.header-cta .btn {
-  flex: 1;
-}
-
 .phone-link {
+  flex: 1;
   display: inline-flex;
   align-items: center;
   justify-content: center;
   min-height: 44px;
-  padding: 0.6rem 0.5rem;
+  padding: 0.6rem 0.75rem;
   font-family: var(--font-display);
-  font-size: 0.84rem;
-  letter-spacing: 0.04em;
+  font-size: 0.88rem;
+  letter-spacing: 0.05em;
   color: var(--gold-light);
   background: rgba(197, 162, 103, 0.08);
   border: 1px solid var(--gold-border);
@@ -234,7 +189,7 @@ div[id] {
   white-space: nowrap;
 }
 
-/* ================= COMPACT HERO ================= */
+/* ================= HERO (HOME PAGE) ================= */
 .hero {
   padding: 1.85rem 0 1.75rem;
   background:
@@ -250,19 +205,6 @@ div[id] {
   align-items: center;
 }
 
-.eyebrow {
-  display: inline-flex;
-  align-items: center;
-  gap: 0.45rem;
-  max-width: 100%;
-  font-size: 0.64rem;
-  font-weight: 600;
-  letter-spacing: 0.16em;
-  color: var(--gold-primary);
-  text-transform: uppercase;
-  margin-bottom: 0.5rem;
-}
-
 .hero h1 {
   font-family: var(--font-display);
   font-size: clamp(1.6rem, 5.8vw, 2.35rem);
@@ -270,27 +212,16 @@ div[id] {
   line-height: 1.18;
   color: var(--cream-primary);
   margin-bottom: 0.65rem;
-}
-
-.hero h1 span {
-  display: block;
-  color: var(--gold-primary);
+  text-wrap: balance;
 }
 
 .hero-lead {
   font-size: 0.94rem;
   color: var(--cream-muted);
   max-width: 56ch;
-  margin-bottom: 1.2rem;
+  margin-bottom: 0;
 }
 
-.hero-actions {
-  display: flex;
-  flex-direction: column;
-  gap: 0.65rem;
-}
-
-/* Hide decorative emblem on small phones to keep key content above the fold */
 .hero-emblem-card {
   display: none;
 }
@@ -361,24 +292,12 @@ div[id] {
   line-height: 1.2;
 }
 
-.section-header p {
-  color: var(--cream-muted);
-  font-size: 0.9rem;
-  margin-top: 0.35rem;
-}
-
-/* ================= HOME MAIN BAND (PRICING, BOOKING & MAP) ================= */
+/* ================= HOME: PRICING & BOOKING CARDS ================= */
 .home-main-grid {
   display: grid;
   grid-template-columns: 1fr;
   gap: 1.25rem;
   align-items: stretch;
-}
-
-.home-details-col {
-  display: flex;
-  flex-direction: column;
-  gap: 1.25rem;
 }
 
 .info-card {
@@ -396,7 +315,6 @@ div[id] {
   line-height: 1.25;
 }
 
-/* Compact Pricing Box */
 .pricing-box {
   background: var(--bg-card);
   border: 1.5px solid var(--gold-primary);
@@ -405,9 +323,10 @@ div[id] {
 
 .pricing-box-row {
   display: flex;
+  flex-wrap: wrap;
   align-items: baseline;
   justify-content: space-between;
-  gap: 0.85rem;
+  gap: 0.5rem 0.85rem;
   padding-bottom: 0.6rem;
   margin-bottom: 0.65rem;
   border-bottom: 1px solid var(--gold-border);
@@ -428,18 +347,18 @@ div[id] {
   line-height: 1.55;
 }
 
-/* Book a Sweep Card */
 .book-box {
   display: flex;
   flex-direction: column;
-  justify-content: center;
+  justify-content: flex-start;
   gap: 0.75rem;
 }
 
 .book-lead {
-  font-size: 0.92rem;
+  font-size: 0.88rem;
   color: var(--cream-muted);
-  margin-top: -0.35rem;
+  line-height: 1.55;
+  margin-top: -0.25rem;
 }
 
 .contact-item {
@@ -470,35 +389,9 @@ div[id] {
   word-break: break-word;
 }
 
-/* Areas Covered Map Card */
-.map-card {
-  display: flex;
-  flex-direction: column;
-  gap: 0.8rem;
-}
-
-.map-frame {
-  background: var(--bg-card);
-  padding: 0.35rem;
-  border: 1px solid var(--gold-primary);
-  border-radius: var(--radius-sm);
-}
-
-.map-frame img {
-  width: 100%;
-  height: auto;
-  border-radius: 2px;
-}
-
-.area-line {
-  font-size: 0.88rem;
-  color: var(--cream-muted);
-  text-align: center;
-}
-
-/* ================= SUB-PAGE BANNER & GALLERY (OUR WORK & HISTORY) ================= */
+/* ================= OUR WORK PAGE ================= */
 .page-banner {
-  padding: 2.25rem 0 2rem;
+  padding: 1.75rem 0 1.65rem;
   text-align: center;
   background:
     radial-gradient(circle at 50% 20%, rgba(197, 162, 103, 0.12), transparent 60%),
@@ -508,9 +401,10 @@ div[id] {
 
 .page-banner h1 {
   font-family: var(--font-display);
-  font-size: clamp(1.8rem, 6vw, 2.85rem);
+  font-size: clamp(1.6rem, 5.5vw, 2.35rem);
   color: var(--cream-primary);
-  margin-bottom: 0.55rem;
+  margin-bottom: 0.45rem;
+  text-wrap: balance;
 }
 
 .banner-lead {
@@ -579,7 +473,6 @@ div[id] {
   line-height: 1.6;
 }
 
-/* ================= HISTORY TIMELINE & STORY (PAGE 2) ================= */
 .history-timeline-frame {
   background: var(--bg-obsidian);
   padding: 0.45rem;
@@ -633,19 +526,6 @@ div[id] {
    ========================================================================== */
 
 @media (hover: hover) {
-  .btn-gold:hover {
-    background: var(--cream-primary);
-    border-color: var(--cream-primary);
-    transform: translateY(-1px);
-    box-shadow: 0 6px 18px rgba(197, 162, 103, 0.25);
-  }
-
-  .btn-outline:hover {
-    background: rgba(197, 162, 103, 0.12);
-    border-color: var(--gold-light);
-    color: var(--gold-light);
-  }
-
   .main-nav a:hover {
     color: var(--gold-light);
     border-bottom-color: var(--gold-primary);
@@ -671,24 +551,10 @@ div[id] {
   }
 }
 
-/* Large phones (480px+) */
-@media (min-width: 480px) {
-  .hero-actions {
-    flex-direction: row;
-    flex-wrap: wrap;
-  }
-}
-
 /* Small tablets (680px+) */
 @media (min-width: 680px) {
   .taper-line {
     width: 34px;
-  }
-
-  .eyebrow {
-    font-size: 0.68rem;
-    letter-spacing: 0.22em;
-    gap: 0.6rem;
   }
 
   .section {
@@ -704,7 +570,7 @@ div[id] {
   }
 
   .page-banner {
-    padding: 3rem 0 2.75rem;
+    padding: 2.15rem 0 2rem;
   }
 
   .gallery-grid {
@@ -769,21 +635,10 @@ div[id] {
 
   .header-cta {
     width: auto;
-    gap: 1rem;
-  }
-
-  .header-cta .phone-link,
-  .header-cta .btn {
-    flex: initial;
-  }
-
-  .btn-sm {
-    padding: 0.55rem 1.1rem;
-    font-size: 0.72rem;
-    letter-spacing: 0.14em;
   }
 
   .phone-link {
+    flex: initial;
     background: transparent;
     border: none;
     min-height: auto;
@@ -821,41 +676,11 @@ div[id] {
   }
 
   .home-main-grid {
-    grid-template-columns: 0.92fr 1.08fr;
+    grid-template-columns: repeat(2, 1fr);
     gap: 1.5rem;
-  }
-
-  .book-box {
-    flex: 1;
-  }
-
-  .map-card {
-    justify-content: space-between;
   }
 
   .gallery-grid {
     gap: 2rem;
-  }
-}
-
-/* ================= HERO & 2-CARD HOME TWEAKS ================= */
-.hero-lead:last-child {
-  margin-bottom: 0;
-}
-
-.book-box {
-  justify-content: flex-start;
-}
-
-.book-lead {
-  font-size: 0.88rem;
-  line-height: 1.55;
-  margin-top: -0.25rem;
-}
-
-@media (min-width: 960px) {
-  .home-main-grid {
-    grid-template-columns: repeat(2, 1fr);
-    gap: 1.5rem;
   }
 }
