@@ -1,14 +1,7 @@
 /* ==========================================================================
-   AC CHIMNEYS — MOBILE-FIRST SHARED STYLESHEET
-   Approach:
-   - Base styles target phones (320px+) in a single-column layout.
-   - Progressive enhancements scale up via min-width breakpoints:
-     480px (large phones), 680px (small tablets), 768px (tablets), 960px (desktop).
-   Palette:
-   - Obsidian Soot Black: #0A0908
-   - Deep Charcoal:       #13110E / #191612
-   - Parchment Cream:     #F2E4C9
-   - Brushed Antique Gold:#C5A267
+   CHESTER CHIMNEYS — MOBILE-FIRST SHARED STYLESHEET
+   Base styles target phones (320px+), scaling up via min-width breakpoints:
+   480px (large phones), 680px (small tablets), 768px (tablets), 960px (desktop).
    ========================================================================== */
 
 :root {
@@ -109,11 +102,13 @@ div[id] {
   cursor: pointer;
   transition: all var(--transition);
   text-align: center;
+  white-space: nowrap;
 }
 
 .btn-sm {
-  padding: 0.6rem 1rem;
-  font-size: 0.72rem;
+  padding: 0.6rem 0.65rem;
+  font-size: 0.7rem;
+  letter-spacing: 0.1em;
 }
 
 .btn-gold {
@@ -126,10 +121,6 @@ div[id] {
   background: transparent;
   color: var(--cream-primary);
   border: 1px solid var(--gold-primary);
-}
-
-.full-width {
-  width: 100%;
 }
 
 /* ================= HEADER & 2-PAGE NAV (MOBILE STACKED) ================= */
@@ -145,7 +136,7 @@ div[id] {
   flex-direction: column;
   align-items: center;
   padding: 0.75rem 0;
-  gap: 0.6rem;
+  gap: 0.55rem;
 }
 
 .brand-lockup {
@@ -167,9 +158,9 @@ div[id] {
 
 .brand-title {
   font-family: var(--font-display);
-  font-size: 1.35rem;
+  font-size: 1.3rem;
   font-weight: 700;
-  letter-spacing: 0.16em;
+  letter-spacing: 0.14em;
   line-height: 1;
   color: var(--cream-primary);
 }
@@ -183,6 +174,7 @@ div[id] {
   letter-spacing: 0.22em;
   color: var(--gold-primary);
   margin-top: 0.2rem;
+  white-space: nowrap;
 }
 
 .brand-subtitle .taper-line {
@@ -217,7 +209,7 @@ div[id] {
 .header-cta {
   display: flex;
   align-items: center;
-  gap: 0.6rem;
+  gap: 0.55rem;
   width: 100%;
 }
 
@@ -231,10 +223,10 @@ div[id] {
   align-items: center;
   justify-content: center;
   min-height: 44px;
-  padding: 0.6rem 0.75rem;
+  padding: 0.6rem 0.5rem;
   font-family: var(--font-display);
-  font-size: 0.85rem;
-  letter-spacing: 0.05em;
+  font-size: 0.84rem;
+  letter-spacing: 0.04em;
   color: var(--gold-light);
   background: rgba(197, 162, 103, 0.08);
   border: 1px solid var(--gold-border);
@@ -242,11 +234,11 @@ div[id] {
   white-space: nowrap;
 }
 
-/* ================= HERO (MOBILE FIRST) ================= */
+/* ================= COMPACT HERO ================= */
 .hero {
-  padding: 1.75rem 0 1.6rem;
+  padding: 1.85rem 0 1.75rem;
   background:
-    radial-gradient(circle at 50% 25%, rgba(197, 162, 103, 0.12), transparent 60%),
+    radial-gradient(circle at 50% 30%, rgba(197, 162, 103, 0.12), transparent 60%),
     linear-gradient(180deg, #0e0c0a 0%, var(--bg-obsidian) 100%);
   border-bottom: 1px solid var(--gold-border);
 }
@@ -273,7 +265,7 @@ div[id] {
 
 .hero h1 {
   font-family: var(--font-display);
-  font-size: clamp(1.65rem, 6vw, 2.55rem);
+  font-size: clamp(1.6rem, 5.8vw, 2.35rem);
   font-weight: 600;
   line-height: 1.18;
   color: var(--cream-primary);
@@ -286,10 +278,10 @@ div[id] {
 }
 
 .hero-lead {
-  font-size: 0.92rem;
+  font-size: 0.94rem;
   color: var(--cream-muted);
-  max-width: 58ch;
-  margin-bottom: 1.15rem;
+  max-width: 56ch;
+  margin-bottom: 1.2rem;
 }
 
 .hero-actions {
@@ -298,15 +290,15 @@ div[id] {
   gap: 0.65rem;
 }
 
-/* Hide decorative emblem on small phones to keep CTAs above the fold */
+/* Hide decorative emblem on small phones to keep key content above the fold */
 .hero-emblem-card {
   display: none;
 }
 
 .arch-frame {
   width: 100%;
-  max-width: 215px;
-  padding: 1.5rem 1.25rem 1.25rem;
+  max-width: 225px;
+  padding: 1.15rem 1.2rem 1rem;
   background: radial-gradient(circle at 50% 35%, #241e15 0%, #0d0b09 80%);
   border: 1.5px solid var(--gold-primary);
   border-radius: 120px 120px 10px 10px;
@@ -318,63 +310,40 @@ div[id] {
 }
 
 .crest-svg {
-  width: 78px;
-  height: 78px;
-  margin: 0 auto 0.6rem;
+  width: 64px;
+  height: 64px;
+  margin: 0 auto 0.45rem;
 }
 
 .crest-name {
   display: block;
   font-family: var(--font-display);
-  font-size: 1.6rem;
+  font-size: 1.28rem;
   font-weight: 700;
-  letter-spacing: 0.16em;
+  letter-spacing: 0.12em;
   color: var(--cream-primary);
-  line-height: 1.05;
+  line-height: 1.1;
 }
 
 .crest-sub {
   display: block;
-  font-size: 0.62rem;
-  letter-spacing: 0.3em;
+  font-size: 0.6rem;
+  letter-spacing: 0.28em;
   color: var(--gold-primary);
-  margin-top: 0.25rem;
+  margin-top: 0.2rem;
 }
 
-/* ================= SLIM TRUST BAR ================= */
-.trust-bar {
-  background: var(--bg-charcoal);
-  border-bottom: 1px solid var(--gold-border);
-  padding: 0.8rem 0;
-}
-
-.trust-strip {
-  display: grid;
-  grid-template-columns: 1fr;
-  gap: 0.35rem;
-  font-size: 0.78rem;
-  color: var(--cream-muted);
-}
-
-.trust-strip strong {
-  color: var(--gold-light);
-  font-family: var(--font-display);
-  font-weight: 600;
-  letter-spacing: 0.04em;
-}
-
-/* ================= SECTIONS & HEADINGS ================= */
+/* ================= SECTIONS ================= */
 .section {
   padding: 2.5rem 0;
 }
 
 .section-compact {
-  padding: 2rem 0;
+  padding: 1.85rem 0;
 }
 
 .section-dark {
   background-color: var(--bg-charcoal);
-  border-top: 1px solid var(--gold-border);
   border-bottom: 1px solid var(--gold-border);
 }
 
@@ -382,10 +351,6 @@ div[id] {
   text-align: center;
   max-width: 660px;
   margin: 0 auto 1.65rem;
-}
-
-.section-header-compact {
-  margin-bottom: 1.25rem;
 }
 
 .section-header h2 {
@@ -402,233 +367,136 @@ div[id] {
   margin-top: 0.35rem;
 }
 
-/* ================= COMPACT 2-TIER PRICING ================= */
-.pricing-grid-two {
+/* ================= HOME MAIN BAND (PRICING, BOOKING & MAP) ================= */
+.home-main-grid {
   display: grid;
   grid-template-columns: 1fr;
-  gap: 1.15rem;
-  max-width: 920px;
-  margin-inline: auto;
+  gap: 1.25rem;
   align-items: stretch;
 }
 
-.price-card {
-  background: var(--bg-card);
+.home-details-col {
+  display: flex;
+  flex-direction: column;
+  gap: 1.25rem;
+}
+
+.info-card {
+  background: var(--bg-obsidian);
   border: 1px solid var(--gold-border);
   border-radius: var(--radius-md);
   padding: 1.25rem;
-  display: flex;
-  flex-direction: column;
 }
 
-.price-card.featured {
-  border: 1.5px solid var(--gold-primary);
-  box-shadow: 0 12px 30px rgba(0, 0, 0, 0.55);
-}
-
-.price-card-top {
-  display: flex;
-  flex-direction: column;
-  align-items: flex-start;
-  gap: 0.55rem;
-  padding-bottom: 0.8rem;
-  border-bottom: 1px solid var(--gold-border);
-  margin-bottom: 0.85rem;
-}
-
-.price-card h3 {
+.info-card h2 {
   font-family: var(--font-display);
-  font-size: 1.1rem;
+  font-size: clamp(1.18rem, 3.6vw, 1.4rem);
+  font-weight: 600;
   color: var(--cream-primary);
-  line-height: 1.2;
+  line-height: 1.25;
 }
 
-.price-note {
-  font-size: 0.78rem;
-  color: var(--cream-subtle);
-  margin-top: 0.2rem;
+/* Compact Pricing Box */
+.pricing-box {
+  background: var(--bg-card);
+  border: 1.5px solid var(--gold-primary);
+  box-shadow: 0 12px 28px rgba(0, 0, 0, 0.5);
 }
 
-.price {
+.pricing-box-row {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 0.85rem;
+  padding-bottom: 0.6rem;
+  margin-bottom: 0.65rem;
+  border-bottom: 1px solid var(--gold-border);
+}
+
+.rate-amount {
   font-family: var(--font-display);
-  font-size: 1.9rem;
+  font-size: 1.75rem;
   font-weight: 700;
   color: var(--gold-light);
   line-height: 1;
   white-space: nowrap;
 }
 
-.price-quote {
-  font-size: 0.84rem;
-  letter-spacing: 0.08em;
-  text-transform: uppercase;
-  padding: 0.35rem 0.65rem;
+.rate-text {
+  font-size: 0.88rem;
+  color: var(--cream-muted);
+  line-height: 1.55;
+}
+
+/* Book a Sweep Card */
+.book-box {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 0.75rem;
+}
+
+.book-lead {
+  font-size: 0.92rem;
+  color: var(--cream-muted);
+  margin-top: -0.35rem;
+}
+
+.contact-item {
+  display: flex;
+  flex-direction: column;
+  gap: 0.15rem;
+  padding: 0.85rem 1rem;
+  min-height: 56px;
+  background: var(--bg-card);
   border: 1px solid var(--gold-border);
   border-radius: var(--radius-sm);
-  background: rgba(197, 162, 103, 0.08);
+  transition: border-color var(--transition), background-color var(--transition);
 }
 
-.price-features {
-  margin-bottom: 1.05rem;
-  flex-grow: 1;
-}
-
-.price-features li {
-  font-size: 0.85rem;
-  color: var(--cream-muted);
-  margin-bottom: 0.4rem;
-  padding-left: 1.2rem;
-  position: relative;
-}
-
-.price-features li::before {
-  content: '✓';
-  position: absolute;
-  left: 0;
+.contact-label {
+  font-size: 0.66rem;
+  font-weight: 600;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
   color: var(--gold-primary);
-  font-weight: 700;
 }
 
-/* ================= COVERAGE & CONTACT SPLIT ================= */
-.info-split {
-  display: grid;
-  grid-template-columns: 1fr;
-  gap: 2rem;
-  align-items: start;
-}
-
-.panel-heading {
-  margin-bottom: 0.8rem;
-}
-
-.panel-heading h2 {
+.contact-value {
   font-family: var(--font-display);
-  font-size: clamp(1.25rem, 4vw, 1.6rem);
+  font-size: 1.02rem;
+  letter-spacing: 0.04em;
   color: var(--cream-primary);
-  line-height: 1.2;
+  word-break: break-word;
+}
+
+/* Areas Covered Map Card */
+.map-card {
+  display: flex;
+  flex-direction: column;
+  gap: 0.8rem;
 }
 
 .map-frame {
-  background: var(--bg-obsidian);
-  padding: 0.4rem;
-  border: 1.5px solid var(--gold-primary);
-  border-radius: var(--radius-md);
-  box-shadow: 0 14px 36px rgba(0, 0, 0, 0.6);
-  margin-bottom: 0.7rem;
+  background: var(--bg-card);
+  padding: 0.35rem;
+  border: 1px solid var(--gold-primary);
+  border-radius: var(--radius-sm);
 }
 
 .map-frame img {
   width: 100%;
   height: auto;
-  border-radius: 3px;
+  border-radius: 2px;
 }
 
-.area-summary {
-  background: var(--bg-obsidian);
-  border: 1px solid var(--gold-border);
-  border-radius: var(--radius-sm);
-  padding: 0.75rem 0.9rem;
-  font-size: 0.82rem;
+.area-line {
+  font-size: 0.88rem;
   color: var(--cream-muted);
-  line-height: 1.5;
+  text-align: center;
 }
 
-.area-summary p {
-  margin-bottom: 0.3rem;
-}
-
-.area-summary p:last-child {
-  margin-bottom: 0;
-}
-
-.area-summary strong {
-  color: var(--gold-light);
-}
-
-.coverage-note {
-  font-size: 0.76rem;
-  color: var(--cream-subtle);
-  font-style: italic;
-  margin-top: 0.35rem;
-}
-
-/* Stacked Contact Strip on Mobile */
-.contact-strip {
-  display: flex;
-  flex-direction: column;
-  gap: 0.45rem;
-  background: var(--bg-obsidian);
-  border: 1px solid var(--gold-border);
-  border-radius: var(--radius-sm);
-  padding: 0.7rem 0.9rem;
-  margin-bottom: 0.85rem;
-  font-size: 0.84rem;
-  color: var(--cream-primary);
-}
-
-.contact-strip a {
-  padding: 0.15rem 0;
-}
-
-.contact-strip strong {
-  color: var(--gold-light);
-}
-
-/* Booking Form (16px inputs stop iOS Safari auto-zoom) */
-.booking-form-compact {
-  background: var(--bg-obsidian);
-  border: 1px solid var(--gold-border);
-  padding: 1rem;
-  border-radius: var(--radius-md);
-}
-
-.form-row {
-  display: grid;
-  grid-template-columns: 1fr;
-  gap: 0;
-}
-
-.form-group {
-  margin-bottom: 0.75rem;
-}
-
-.form-group label {
-  display: block;
-  font-size: 0.7rem;
-  font-weight: 600;
-  letter-spacing: 0.1em;
-  text-transform: uppercase;
-  color: var(--gold-light);
-  margin-bottom: 0.25rem;
-}
-
-.form-group input,
-.form-group select,
-.form-group textarea {
-  width: 100%;
-  min-height: 46px;
-  padding: 0.6rem 0.75rem;
-  background: var(--bg-card);
-  border: 1px solid var(--gold-border);
-  border-radius: var(--radius-sm);
-  color: var(--cream-primary);
-  font-family: var(--font-sans);
-  font-size: 1rem;
-  transition: border-color var(--transition);
-}
-
-.form-group textarea {
-  min-height: 76px;
-}
-
-.form-group input:focus,
-.form-group select:focus,
-.form-group textarea:focus {
-  outline: none;
-  border-color: var(--gold-primary);
-}
-
-/* ================= SUB-PAGE BANNER & GALLERY (PAGE 2) ================= */
+/* ================= SUB-PAGE BANNER & GALLERY (OUR WORK & HISTORY) ================= */
 .page-banner {
   padding: 2.25rem 0 2rem;
   text-align: center;
@@ -764,7 +632,6 @@ div[id] {
    PROGRESSIVE ENHANCEMENT (HOVER DEVICES + LARGER SCREENS)
    ========================================================================== */
 
-/* Apply hover lift animations only on mouse/pointer devices */
 @media (hover: hover) {
   .btn-gold:hover {
     background: var(--cream-primary);
@@ -784,9 +651,13 @@ div[id] {
     border-bottom-color: var(--gold-primary);
   }
 
-  .phone-link:hover,
-  .contact-strip a:hover {
+  .phone-link:hover {
     color: var(--cream-primary);
+  }
+
+  .contact-item:hover {
+    border-color: var(--gold-primary);
+    background: var(--bg-card-hover);
   }
 
   .gallery-card:hover {
@@ -805,23 +676,6 @@ div[id] {
   .hero-actions {
     flex-direction: row;
     flex-wrap: wrap;
-  }
-
-  .trust-strip {
-    grid-template-columns: repeat(2, 1fr);
-    gap: 0.45rem 1.25rem;
-  }
-
-  .form-row {
-    grid-template-columns: 1fr 1fr;
-    gap: 0.75rem;
-  }
-
-  .contact-strip {
-    flex-direction: row;
-    flex-wrap: wrap;
-    gap: 0.35rem 1.1rem;
-    font-size: 0.8rem;
   }
 }
 
@@ -842,7 +696,11 @@ div[id] {
   }
 
   .section-compact {
-    padding: 2.35rem 0;
+    padding: 2.25rem 0;
+  }
+
+  .info-card {
+    padding: 1.4rem 1.5rem;
   }
 
   .page-banner {
@@ -856,17 +714,6 @@ div[id] {
 
   .gallery-caption {
     padding: 1.5rem 1.65rem 1.75rem;
-  }
-
-  .booking-form-compact {
-    padding: 1.15rem 1.25rem;
-  }
-
-  .form-group input,
-  .form-group select,
-  .form-group textarea {
-    min-height: 40px;
-    font-size: 0.88rem;
   }
 }
 
@@ -897,7 +744,7 @@ div[id] {
   }
 
   .brand-title {
-    font-size: 1.45rem;
+    font-size: 1.35rem;
   }
 
   .brand-subtitle {
@@ -930,6 +777,12 @@ div[id] {
     flex: initial;
   }
 
+  .btn-sm {
+    padding: 0.55rem 1.1rem;
+    font-size: 0.72rem;
+    letter-spacing: 0.14em;
+  }
+
   .phone-link {
     background: transparent;
     border: none;
@@ -940,16 +793,7 @@ div[id] {
   }
 
   .hero {
-    padding: 2.25rem 0 2rem;
-  }
-
-  .pricing-grid-two {
-    grid-template-columns: repeat(2, 1fr);
-    gap: 1.35rem;
-  }
-
-  .price-card {
-    padding: 1.35rem 1.5rem;
+    padding: 2.15rem 0 2rem;
   }
 
   .history-timeline-frame {
@@ -976,30 +820,42 @@ div[id] {
     justify-content: center;
   }
 
-  .trust-strip {
-    display: flex;
-    flex-wrap: wrap;
+  .home-main-grid {
+    grid-template-columns: 0.92fr 1.08fr;
+    gap: 1.5rem;
+  }
+
+  .book-box {
+    flex: 1;
+  }
+
+  .map-card {
     justify-content: space-between;
-    gap: 0.6rem 1.5rem;
-  }
-
-  .price-card-top {
-    flex-direction: row;
-    justify-content: space-between;
-    align-items: flex-start;
-    gap: 1rem;
-  }
-
-  .price-quote {
-    text-align: right;
-  }
-
-  .info-split {
-    grid-template-columns: 1fr 1fr;
-    gap: 2rem;
   }
 
   .gallery-grid {
     gap: 2rem;
+  }
+}
+
+/* ================= HERO & 2-CARD HOME TWEAKS ================= */
+.hero-lead:last-child {
+  margin-bottom: 0;
+}
+
+.book-box {
+  justify-content: flex-start;
+}
+
+.book-lead {
+  font-size: 0.88rem;
+  line-height: 1.55;
+  margin-top: -0.25rem;
+}
+
+@media (min-width: 960px) {
+  .home-main-grid {
+    grid-template-columns: repeat(2, 1fr);
+    gap: 1.5rem;
   }
 }
